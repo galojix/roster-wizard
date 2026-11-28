@@ -1,31 +1,15 @@
 """Views."""
 
 from rest_framework import status, viewsets
-from rest_framework.permissions import IsAdminUser, IsAuthenticated
+from rest_framework.permissions import IsAdminUser
 from rest_framework.response import Response
-from rosters.models import Leave, TimeSlot
+from rosters.models import TimeSlot
 from rosters.tasks import generate_roster
 
 from .serializers import (
     DateTimeSerializer,
-    LeaveSerializer,
     TimeSlotSerializer,
 )
-
-
-class LeaveViewSet(viewsets.ModelViewSet):
-    """LeaveViewSet."""
-
-    queryset = Leave.objects.all()
-    serializer_class = LeaveSerializer
-
-    def get_permissions(self):
-        """Instantiate and return permissions that this view requires."""
-        if self.action == "list":
-            permission_classes = [IsAuthenticated]
-        else:
-            permission_classes = [IsAdminUser]
-        return [permission() for permission in permission_classes]
 
 
 class TimeSlotViewSet(viewsets.ModelViewSet):
